@@ -1,20 +1,53 @@
-# Importamos Flask y una funcion que permite mostrar un HTML.
 from flask import Flask, render_template
 
 
-# Creamos la aplicacion principal.
-# Este objeto sera el centro de nuestro proyecto Flask.
 app = Flask(__name__)
 
 
-# Cuando alguien entra a la direccion principal del sitio, Flask ejecuta
-# esta funcion y devuelve la pagina `index.html`.
 @app.route("/")
 def inicio():
-    # `render_template` busca archivos dentro de la carpeta `templates`.
+
     return render_template("index.html")
-# Este bloque se ejecuta solo si corremos `python app.py` desde la terminal.
+
+
+
+
+@app.route("/Hola")
+def Hola():
+
+    return render_template("Hola.html")
+
+
+
+
+
+
+@app.route("/Contact")
+def contact():
+
+    return render_template("Contact.html")
+
+
+
+
+
+
+@app.route("/Adios")
+def Adios():
+
+    return render_template("Adios.html")
+
+
+
+
+
+@app.route("/Trabajo")
+def Trabajo():
+
+    return render_template("Trabajo.html")
+
+
+
 if __name__ == "__main__":
-    # `debug=True` sirve en desarrollo porque reinicia el servidor
-    # cuando detecta cambios y muestra errores con mas detalle.
+
     app.run(debug=True)

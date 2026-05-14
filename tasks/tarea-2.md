@@ -92,8 +92,12 @@ Marca cada punto antes de entregar:
 ## Preguntas de reflexion tecnica
 
 1. Que ventaja tiene cambiar datos desde `app.py` sin tocar todo el HTML?
+RTA: La plantilla ya no contiene datos fijos, sino “huecos” que el backend llena al ejecutar la aplicación.
 2. Que diferencia hay entre una variable definida en Python y una variable mostrada en Jinja2?
+RTA: Separa responsabilidades para que el código sea más limpio, flexible y fácil de mantener.
 3. Si borras una variable de `render_template`, que parte visual deja de funcionar?
+RTA: En Flask (con Jinja), esto normalmente resulta en:
+La variable se renderiza como vacía o no aparece nada, o Se muestra Undefined si está en modo depuración, dependiendo de la configuración. Ejemplo: `<h1>Hola {{ nombre }}</h1>` Si en `app.py` no envías nombre: `return render_template("index.html")` El resultado será que nombre no tiene valor.
 
 ## Entregable
 
