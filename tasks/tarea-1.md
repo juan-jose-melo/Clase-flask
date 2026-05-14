@@ -25,12 +25,19 @@ Para instalar dependencias y ejecutar el proyecto, sigue el `README.md`.
 ## Preguntas de reflexion tecnica
 
 1. Que problema concreto resuelve el entorno virtual en un proyecto Python?
+RTA: Un entorno virtual en Python sirve para aislar las dependencias de cada proyecto, evitando conflictos entre versiones de librerías y manteniendo el sistema limpio. Así, cada proyecto puede tener sus propios paquetes y versiones sin afectar a otros.
 2. Que diferencia hay entre instalar `Flask` globalmente y hacerlo dentro de `.venv`?
+RTA: Instalar Flask globalmente lo deja disponible para todos los proyectos del sistema, lo que puede generar conflictos de versiones entre proyectos. Instalarlo dentro de .venv lo aísla solo para ese proyecto, permitiendo usar versiones específicas sin afectar otros proyectos ni el Python global del sistema.
 3. Por que `requirements.txt` forma parte del proyecto y no de tu maquina personal?
+RTA: Porque requirements.txt describe las dependencias que necesita el proyecto para funcionar, no las que tiene una máquina específica. Así cualquier persona o servidor puede recrear el mismo entorno instalando exactamente las mismas librerías y versiones.
 4. Cuando ejecutas `python app.py`, que archivo actua como punto de entrada y por que?
+RTA: app.py es el punto de entrada porque es el primer archivo que Python ejecuta al iniciar el programa.
 5. Que relacion hay entre la ruta `/`, la funcion `inicio()` y el archivo `templates/index.html`?
+RTA: / dispara inicio() y inicio() renderiza index.html.
 6. Que evidencia te da la terminal de que el servidor arranco correctamente?
+RTA: La evidencia en la terminal de que el servidor arrancó correctamente es que aparece un mensaje indicando que Flask (u otro servidor) está corriendo sin errores, normalmente mostrando: La dirección local del servidor, por ejemplo: `Running on http://127.0.0.1:5000/`
 7. Si cambias el HTML y el navegador muestra otra cosa, que te demuestra eso sobre el flujo entre backend y frontend en este proyecto?
+RTA: El flujo es backend genera/entrega el HTML y el navegador solo lo representa, no es contenido estático independiente.
 
 ## Entregable
 
