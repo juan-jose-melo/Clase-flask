@@ -97,8 +97,13 @@ Tambien incluye links de regreso desde `recursos.html` al resto de paginas.
 ## Preguntas de reflexion tecnica
 
 1. Que cambia entre renderizar una variable simple y renderizar una lista?
+RTA: Variable simple: Se muestra directamente (un solo valor)
+Lista: Necesitas recorrerla (for/map) para mostrar cada elemento
+Una imprime 1 cosa, la otra imprime muchas cosas
 2. Donde se ejecuta el bucle de Jinja: en el navegador o en Flask?
+RTA: El bucle de Jinja se ejecuta en el servidor, dentro de Flask, antes de que la página llegue al navegador. Jinja procesa la lista o datos, genera el HTML completo (por ejemplo, repitiendo elementos dentro del {% for %}) y luego envía ese resultado ya renderizado al cliente. El navegador no interpreta ni ejecuta Jinja, solo muestra el HTML final que recibió.
 3. Que ventaja aporta este patron para casos reales (productos, tareas, alumnos)?
+RTA: Primero simplifica la lógica del cliente: el navegador solo recibe HTML listo, lo que reduce la complejidad en JavaScript y hace más fácil mostrar listas como productos o alumnos sin necesidad de manipular datos en el frontend. Segundo, mejora la seguridad, porque los datos sensibles y la lógica de generación se mantienen en el servidor, no expuestos al usuario. Tercero, es más eficiente para aplicaciones pequeñas o medianas, ya que el servidor entrega páginas ya construidas sin depender de que el navegador procese grandes cantidades de lógica. Además, facilita el SEO, porque los buscadores pueden leer directamente el contenido ya renderizado (listas de productos, tareas o estudiantes) sin esperar a que JavaScript lo genere.
 
 ## Entregable
 
@@ -109,3 +114,4 @@ Tambien incluye links de regreso desde `recursos.html` al resto de paginas.
 5. Navegacion hacia y desde la pagina de recursos.
 6. Explicacion corta del flujo:
    `lista en Python -> render_template -> bucle Jinja -> HTML final en navegador`.
+RTA: El flujo es que primero se crea una lista en Python, luego Flask la envía a la plantilla con `render_template`, después Jinja recorre esa lista con un bucle para generar el HTML correspondiente, y finalmente el navegador recibe y muestra ese HTML ya completamente renderizado.

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos</title>
+</head>
+<body>
+    <H1>Recursos de clase</H1>
+    <ul>
+  {% for recurso in recursos %}
+    <li>{{ recurso }}</li>
+  {% endfor %}
+</ul>
+    <a href="/">Inicio</a>
+    <a href="/acerca">Acerca</a>
+    <a href="/contacto">Contacto</a>
+    <a href="/recursos">Recursos</a>
+</body>
+</html>

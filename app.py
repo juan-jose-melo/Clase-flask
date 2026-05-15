@@ -37,6 +37,15 @@ def acerca():
 def contacto():
     return render_template("contacto.html")
 
+@app.route("/recursos")
+def recursos():
+    recursos = [
+    "Entorno virtual",
+    "Rutas en Flask",
+    "Plantillas HTML",
+    "Variables con Jinja",
+    "Hola esto es practica"]
+    return render_template("recursos.html", recursos=recursos)
 if __name__ == "__main__":
 
     app.run(debug=True)
