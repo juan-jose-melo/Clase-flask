@@ -87,9 +87,12 @@ Luego navega solo con los links para comprobar que todo conecta.
 ## Preguntas de reflexion tecnica
 
 1. Que parte define la URL publica: el nombre de la funcion o `@app.route(...)`?
+RTA: La URL la define @app.route(...).
+     El nombre de la función es solo interno.
 2. Si cambias el nombre de la funcion, que debe mantenerse para no romper la URL?
+RTA: Si cambias el nombre de la función, la URL no se rompe siempre que mantengas igual el @app.route(...), porque esa parte es la que define la ruta pública.
 3. Por que separar cada seccion en su propia plantilla mejora el proyecto?
-
+RTA: Porque hace el proyecto más ordenado y fácil de mantener: cada sección tiene su propio archivo, el código se entiende mejor, puedes modificar una parte sin afectar las demás y reutilizar plantillas cuando lo necesites.
 ## Entregable
 
 1. `app.py` actualizado con las 3 rutas.
@@ -97,3 +100,4 @@ Luego navega solo con los links para comprobar que todo conecta.
 3. Navegacion funcional entre las tres paginas.
 4. Explicacion corta de un flujo completo, por ejemplo:
    `/contacto -> contacto() -> render_template("contacto.html") -> navegador`.
+   RTA: El usuario entra a `/contacto`, Flask ejecuta la función `contacto()`, esa función carga `render_template("contacto.html")` y finalmente el navegador muestra la página HTML al usuario.
