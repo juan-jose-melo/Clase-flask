@@ -44,7 +44,8 @@ def recursos():
     "Rutas en Flask",
     "Plantillas HTML",
     "Variables con Jinja",
-    "Hola esto es practica"]
+    "Hola esto es practica",
+    "Juan Jose Melo"]
     return render_template("recursos.html", recursos=recursos)
 if __name__ == "__main__":
 
